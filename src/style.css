@@ -29,6 +29,52 @@ body {
 #cesiumContainer {
   position: absolute;
   inset: 0;
+  cursor: grab;
+}
+
+#cesiumContainer:active {
+  cursor: grabbing;
+}
+
+#flight-tooltip {
+  position: fixed;
+  z-index: 20;
+  min-width: 180px;
+  max-width: 260px;
+  padding: 10px 12px;
+  pointer-events: none;
+  background: rgba(4, 10, 18, 0.92);
+  border: 1px solid rgba(92, 255, 176, 0.45);
+  border-radius: 4px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.45;
+  transform: translate(14px, 14px);
+}
+
+#flight-tooltip[hidden] {
+  display: none;
+}
+
+#flight-tooltip .tt-title {
+  margin: 0 0 6px;
+  color: var(--ok);
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+}
+
+#flight-tooltip .tt-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+}
+
+#flight-tooltip .tt-row strong {
+  color: var(--text);
+  font-weight: 550;
 }
 
 #cesiumContainer .cesium-viewer-bottom,
